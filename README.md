@@ -70,7 +70,7 @@ I filtri e le letture funzionano anche senza JavaScript.
 5. Aspetto › Personalizza › Identità del sito: carica il logo orizzontale.
 6. Aspetto › Menu: crea il menu principale con L'Ecomuseo, News, Patrimonio (archivio Beni),
    Percorsi (archivio Percorsi), Quartieri (link personalizzato `/quartieri/`), Progetti, Contatti,
-   e assegnalo a "Menu principale". Finché non c'è un menu, il tema ne mostra uno automatico.
+   e assegnalo a "Menu principale". Finché non c'è un menu, il tema mostra solo Patrimonio, Percorsi, Quartieri e News.
 7. Impostazioni › Lettura: pagina statica per la home (qualsiasi pagina: la home usa sempre il
    proprio template) e una pagina "News" per gli articoli.
 

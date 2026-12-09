@@ -172,23 +172,21 @@ function eco_crumb( $items ) {
 }
 
 /**
- * Menu di riserva quando non è stato creato il menu principale.
+ * Menu di riserva quando non è assegnato il menu principale: solo le sezioni del
+ * patrimonio e le news, mai l'elenco di tutte le pagine (sui siti esistenti sono decine).
+ * Il menu vero si crea in Aspetto › Menu e si assegna a "Menu principale".
  */
 function eco_menu_fallback() {
-	$items = array();
-	$sezioni = array(
+	$items = array(
 		array( 'Patrimonio', get_post_type_archive_link( 'eco_bene' ), is_post_type_archive( 'eco_bene' ) || is_singular( 'eco_bene' ) ),
 		array( 'Percorsi', get_post_type_archive_link( 'eco_percorso' ), is_post_type_archive( 'eco_percorso' ) || is_singular( 'eco_percorso' ) ),
 		array( 'Quartieri', home_url( '/quartieri/' ), get_query_var( 'eco_quartieri' ) || is_tax( 'eco_quartiere' ) ),
 	);
-	foreach ( get_pages( array( 'parent' => 0, 'sort_column' => 'menu_order,post_title' ) ) as $p ) {
-		$items[] = array( $p->post_title, get_permalink( $p ), is_page( $p->ID ) );
-	}
 	if ( get_option( 'page_for_posts' ) ) {
 		$items[] = array( 'News', get_permalink( get_option( 'page_for_posts' ) ), is_home() );
 	}
 	echo '<ul>';
-	foreach ( array_merge( $sezioni, $items ) as $it ) {
+	foreach ( $items as $it ) {
 		if ( ! $it[1] ) {
 			continue;
 		}
