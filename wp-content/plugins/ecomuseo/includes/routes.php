@@ -137,3 +137,40 @@ $ecomuseo_quartiere_save = static function ( $term_id ) {
 };
 add_action( 'created_eco_quartiere', $ecomuseo_quartiere_save );
 add_action( 'edited_eco_quartiere', $ecomuseo_quartiere_save );
+
+/**
+ * Bene già creato da un vecchio elemento, o 0.
+ */
+function ecomuseo_migra_bene_di( $old_id ) {
+	global $wpdb;
+	return (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT p.ID FROM {$wpdb->posts} p JOIN {$wpdb->postmeta} m ON m.post_id = p.ID
+			 WHERE p.post_type = 'eco_bene' AND p.post_status <> 'trash' AND m.meta_key = '_eco_origine' AND m.meta_value = %d LIMIT 1",
+			$old_id
+		)
+	);
+}
+
+/**
+ * I vecchi indirizzi (/site/item/nome-del-bene/ e simili) portano alla nuova scheda.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		$bene = 0;
+		if ( is_singular( 'citadela-item' ) ) {
+			$bene = ecomuseo_migra_bene_di( get_queried_object_id() );
+		} elseif ( is_404() ) {
+			$path = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			if ( preg_match( '#/item/([^/]+)/?$#', $path, $m ) ) {
+				$p    = get_page_by_path( sanitize_title( $m[1] ), OBJECT, 'eco_bene' );
+				$bene = $p ? $p->ID : 0;
+			}
+		}
+		if ( $bene && 'publish' === get_post_status( $bene ) ) {
+			wp_safe_redirect( get_permalink( $bene ), 301 );
+			exit;
+		}
+	}
+);

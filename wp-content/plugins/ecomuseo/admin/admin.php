@@ -189,14 +189,14 @@ function ecomuseo_save_campi_semplici( $post_id, $post_type ) {
 		$v = $dati[ $k ];
 		if ( 'number' === $def[0] ) {
 			$v = '' === trim( (string) $v ) ? '' : (float) str_replace( ',', '.', (string) $v );
-		} elseif ( '_eco_url' === $key || '_eco_url_ufficiale' === $key ) {
+		} elseif ( in_array( $key, array( '_eco_url', '_eco_url_ufficiale', '_eco_web' ), true ) ) {
 			$v = esc_url_raw( (string) $v );
 		} elseif ( '_eco_geojson' === $key ) {
 			$v = trim( (string) $v );
 			if ( '' !== $v && null === json_decode( $v ) ) {
 				$v = ''; // GeoJSON non valido: non lo salviamo.
 			}
-		} elseif ( '_eco_citazione' === $key ) {
+		} elseif ( in_array( $key, array( '_eco_citazione', '_eco_orari' ), true ) ) {
 			$v = sanitize_textarea_field( (string) $v );
 		} else {
 			$v = sanitize_text_field( (string) $v );

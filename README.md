@@ -77,9 +77,24 @@ I filtri e le letture funzionano anche senza JavaScript.
 Per collaudare: crea due o tre fonti e un vincolo, poi 3–5 beni con coordinate e almeno due letture
 ciascuno, poi un percorso con le loro letture come tappe.
 
+## Migrare i beni da Citadela
+
+Beni › **Importa da Citadela** legge gli elementi di Citadela (`citadela-item`) dallo stesso sito e
+crea un Bene per ciascuno. Prima mostra un'anteprima (paesaggi, quartieri, coordinate, percorsi),
+poi importa a lotti di 20. Non tocca i vecchi elementi e si può rilanciare: quelli già importati
+vengono saltati.
+
+- Il testo va nella lettura del paesaggio principale (categoria principale di Yoast o in evidenza),
+  gli altri paesaggi diventano letture "in aggiornamento" con il sottotitolo come abstract.
+- Le località diventano quartieri per nome; quelle che non corrispondono vengono create.
+- Le categorie "Percorsi: …" diventano percorsi in bozza, con i beni come tappe.
+- Foto, galleria (con le didascalie), indirizzo, coordinate, sito, telefono, email, orari e
+  descrizione SEO passano alla nuova scheda; le "caratteristiche" (vincoli, accessibilità) finiscono
+  in una nota visibile solo in redazione.
+- I vecchi indirizzi `/item/nome-del-bene/` rimandano alla nuova scheda.
+
 ## Cosa manca
 
 - Contorni dei quartieri (GeoJSON) e forme di linee e aree: i campi ci sono, i dati vanno disegnati.
 - Scelta della normativa ICCD e dei campi definitivi.
-- Migrazione dei contenuti esistenti da Citadela PRO.
 - Ruoli redazionali (chi scrive, chi pubblica), se servono distinti da quelli di WordPress.

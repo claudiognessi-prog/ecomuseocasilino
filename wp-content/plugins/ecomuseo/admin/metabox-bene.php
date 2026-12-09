@@ -80,6 +80,21 @@ function ecomuseo_box_nucleo( $post ) {
 		)
 	);
 
+	ecomuseo_field_row( 'eco[web]', 'Sito web', $m( '_eco_web' ), array( 'type' => 'url', 'class' => 'large-text' ) );
+	ecomuseo_field_row( 'eco[web_label]', 'Testo del link al sito', $m( '_eco_web_label' ), array( 'desc' => 'Es. "Sito ufficiale della chiesa". Se vuoto: "Sito web".' ) );
+	ecomuseo_field_row( 'eco[telefono]', 'Telefono', $m( '_eco_telefono' ) );
+	ecomuseo_field_row( 'eco[email]', 'Email', $m( '_eco_email' ) );
+	ecomuseo_field_row(
+		'eco[orari]',
+		'Orari e accessibilità',
+		$m( '_eco_orari' ),
+		array(
+			'type' => 'textarea',
+			'rows' => 3,
+			'desc' => 'Facoltativo. Orari di apertura, visite su prenotazione, accessibilità.',
+		)
+	);
+
 	$prev    = $m( '_eco_paesaggio_prevalente' );
 	echo '<tr><th scope="row"><label for="eco-prevalente">Lettura prevalente</label></th><td><select id="eco-prevalente" name="eco[paesaggio_prevalente]"><option value="">La prima disponibile</option>';
 	foreach ( ecomuseo_paesaggi() as $k => $p ) {
@@ -88,6 +103,11 @@ function ecomuseo_box_nucleo( $post ) {
 	echo '</select><p class="description">La scheda si apre su questa lettura quando non si arriva da un paesaggio o da un percorso.</p></td></tr>';
 	echo '</tbody></table>';
 	echo '<p class="description">Quartieri e tipologia si scelgono nei riquadri a destra. L\'immagine in evidenza è la foto principale del bene.</p>';
+
+	$note = (string) get_post_meta( $post->ID, '_eco_note_migrazione', true );
+	if ( $note ) {
+		echo '<div class="notice notice-info inline"><p><b>Note dalla vecchia scheda Citadela</b> (visibili solo qui: sposta quello che serve nei vincoli o nelle letture).</p><pre style="white-space:pre-wrap">' . esc_html( $note ) . '</pre></div>';
+	}
 }
 
 function ecomuseo_box_letture( $post ) {

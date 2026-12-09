@@ -82,6 +82,16 @@ while ( have_posts() ) :
 					<?php if ( '' !== $lat && '' !== $lng ) : ?><dt>Coordinate</dt><dd><?php echo esc_html( $lat . ', ' . $lng ); ?></dd><?php endif; ?>
 					<?php if ( $altri ) : ?><dt>Altri nomi</dt><dd><?php echo esc_html( $altri ); ?></dd><?php endif; ?>
 					<?php if ( $geom ) : ?><dt>Geometria</dt><dd><?php echo esc_html( $geom ); ?></dd><?php endif; ?>
+					<?php
+					$web   = (string) get_post_meta( $id, '_eco_web', true );
+					$tel   = (string) get_post_meta( $id, '_eco_telefono', true );
+					$email = (string) get_post_meta( $id, '_eco_email', true );
+					$orari = (string) get_post_meta( $id, '_eco_orari', true );
+					?>
+					<?php if ( $web ) : ?><dt>Sito</dt><dd><a href="<?php echo esc_url( $web ); ?>" rel="noopener"><?php echo esc_html( get_post_meta( $id, '_eco_web_label', true ) ? get_post_meta( $id, '_eco_web_label', true ) : 'Sito web' ); ?></a></dd><?php endif; ?>
+					<?php if ( $tel ) : ?><dt>Telefono</dt><dd><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $tel ) ); ?>"><?php echo esc_html( $tel ); ?></a></dd><?php endif; ?>
+					<?php if ( $email ) : ?><dt>Contatti</dt><dd><?php echo is_email( $email ) ? '<a href="mailto:' . esc_attr( antispambot( $email ) ) . '">' . esc_html( antispambot( $email ) ) . '</a>' : '<a href="' . esc_url( $email ) . '" rel="noopener">Modulo di contatto</a>'; ?></dd><?php endif; ?>
+					<?php if ( $orari ) : ?><dt>Orari</dt><dd><?php echo nl2br( esc_html( $orari ) ); ?></dd><?php endif; ?>
 					<?php if ( $prev ) : ?><dt>Lettura prevalente</dt><dd><?php echo esc_html( ecomuseo_paesaggio_nome( $prev ) ); ?></dd><?php endif; ?>
 				</dl>
 			</div>
@@ -134,7 +144,7 @@ while ( have_posts() ) :
 					<div>
 						<?php if ( $l['titolo'] ) : ?><h3 style="margin-top:0"><?php echo esc_html( $l['titolo'] ); ?></h3><?php endif; ?>
 						<?php if ( $l['abstract'] ) : ?><p class="abs"><?php echo esc_html( $l['abstract'] ); ?></p><?php endif; ?>
-						<div class="entry"><?php echo wp_kses_post( wpautop( do_shortcode( $l['testo'] ) ) ); ?></div>
+						<div class="entry"><?php echo apply_filters( 'the_content', $l['testo'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- testo salvato già filtrato. ?></div>
 						<?php if ( $l['galleria'] ) : ?>
 							<div class="gal">
 								<?php foreach ( $l['galleria'] as $img ) : ?>
