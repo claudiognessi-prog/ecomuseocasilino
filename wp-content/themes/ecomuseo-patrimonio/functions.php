@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ECO_THEME_VERSION', '0.2.1' );
+define( 'ECO_THEME_VERSION', '0.2.2' );
 
 add_action(
 	'after_setup_theme',
@@ -37,6 +37,8 @@ add_action(
 	static function () {
 		$uri = get_template_directory_uri();
 		wp_enqueue_style( 'eco-main', $uri . '/assets/css/main.css', array(), ECO_THEME_VERSION );
+		$h = min( 120, max( 30, (int) get_theme_mod( 'eco_logo_h', 62 ) ) );
+		wp_add_inline_style( 'eco-main', ':root{--logo-h:' . $h . 'px}' );
 		wp_register_style( 'leaflet', $uri . '/assets/vendor/leaflet/leaflet.css', array(), '1.9.4' );
 		wp_register_script( 'leaflet', $uri . '/assets/vendor/leaflet/leaflet.js', array(), '1.9.4', true );
 		wp_enqueue_script( 'eco-theme', $uri . '/assets/js/theme.js', array(), ECO_THEME_VERSION, true );
@@ -83,6 +85,16 @@ add_action(
 			'eco_hero_kicker' => array( 'Occhiello', 'Ecomuseo Casilino ad Duas Lauros', 'text' ),
 			'eco_hero_title'  => array( 'Titolo', 'Un museo diffuso tra Porta Maggiore e Centocelle', 'text' ),
 			'eco_hero_text'   => array( 'Testo', 'Luoghi, memorie e pratiche di nove quartieri di Roma est, raccolti in schede e in percorsi costruiti con le comunità.', 'textarea' ),
+		);
+		$wp_customize->add_setting( 'eco_logo_h', array( 'default' => 62, 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control(
+			'eco_logo_h',
+			array(
+				'label'       => 'Altezza del logo nella testata (pixel)',
+				'section'     => 'title_tagline',
+				'type'        => 'number',
+				'input_attrs' => array( 'min' => 30, 'max' => 120, 'step' => 2 ),
+			)
 		);
 		foreach ( $campi as $id => $c ) {
 			$wp_customize->add_setting( $id, array( 'default' => $c[1], 'sanitize_callback' => 'sanitize_textarea_field' ) );
