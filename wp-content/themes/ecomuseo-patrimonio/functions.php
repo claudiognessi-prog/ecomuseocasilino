@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ECO_THEME_VERSION', '0.2.2' );
+define( 'ECO_THEME_VERSION', '0.2.3' );
 
 add_action(
 	'after_setup_theme',

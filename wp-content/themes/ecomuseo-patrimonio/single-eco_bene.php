@@ -22,7 +22,14 @@ while ( have_posts() ) :
 	$req_l    = isset( $_GET['lettura'] ) ? sanitize_key( wp_unslash( $_GET['lettura'] ) ) : '';
 	$req_p    = isset( $_GET['percorso'] ) ? absint( $_GET['percorso'] ) : 0;
 	// phpcs:enable
-	$attiva   = isset( $paesaggi[ $req_l ] ) ? $req_l : ( $prev ? $prev : array_key_first( $paesaggi ) );
+	// Si mostrano solo le letture che esistono: i paesaggi senza lettura non compaiono.
+	// Anche le letture "in aggiornamento" senza testo (segnaposto, es. dalla migrazione) restano nascoste.
+	$mostrate = array_filter(
+		array_intersect_key( $paesaggi, $letture ),
+		static fn( $k ) => ! ( 'in_aggiornamento' === $letture[ $k ]['stato'] && '' === trim( wp_strip_all_tags( $letture[ $k ]['testo'] ) ) ),
+		ARRAY_FILTER_USE_KEY
+	);
+	$attiva   = isset( $mostrate[ $req_l ] ) ? $req_l : ( $prev ? $prev : (string) array_key_first( $mostrate ) );
 	$percorso = ( $req_p && 'eco_percorso' === get_post_type( $req_p ) && 'publish' === get_post_status( $req_p ) ) ? $req_p : 0;
 	$vincoli  = ecomuseo_get_vincoli( $id );
 	$relazioni = ecomuseo_get_relazioni( $id );
@@ -118,14 +125,19 @@ while ( have_posts() ) :
 				<span class="small mute">Sei entrato dal paesaggio <?php echo esc_html( mb_strtolower( ecomuseo_paesaggio_nome( $req_l ) ) ); ?></span>
 			<?php endif; ?>
 		</div>
-		<div class="tabs" role="tablist" aria-label="Letture del bene">
-			<?php foreach ( $paesaggi as $k => $p ) : ?>
-				<a role="tab" id="tab-<?php echo esc_attr( $k ); ?>" aria-controls="lettura-<?php echo esc_attr( $k ); ?>" href="<?php echo esc_url( add_query_arg( 'lettura', $k, get_permalink() ) . '#letture' ); ?>" data-tab="<?php echo esc_attr( $k ); ?>" aria-selected="<?php echo $k === $attiva ? 'true' : 'false'; ?>" class="<?php echo isset( $letture[ $k ] ) ? '' : 'empty'; ?>"><?php echo esc_html( $p['nome'] ); ?><?php if ( $k === $prev ) : ?><span class="star" aria-label="prevalente">●</span><?php endif; ?></a>
+		<?php if ( $mostrate ) : ?><div class="tabs" role="tablist" aria-label="Letture del bene">
+			<?php foreach ( $mostrate as $k => $p ) : ?>
+				<a role="tab" id="tab-<?php echo esc_attr( $k ); ?>" aria-controls="lettura-<?php echo esc_attr( $k ); ?>" href="<?php echo esc_url( add_query_arg( 'lettura', $k, get_permalink() ) . '#letture' ); ?>" data-tab="<?php echo esc_attr( $k ); ?>" aria-selected="<?php echo $k === $attiva ? 'true' : 'false'; ?>" ><?php echo esc_html( $p['nome'] ); ?><?php if ( $k === $prev ) : ?><span class="star" aria-label="prevalente">●</span><?php endif; ?></a>
 			<?php endforeach; ?>
-		</div>
+		</div><?php endif; ?>
 
 		<?php
-		foreach ( $paesaggi as $k => $p ) :
+		if ( ! $mostrate ) :
+			?>
+			<p class="empty-l" style="margin-top:20px">Le letture di questo bene sono in redazione.</p>
+			<?php
+		endif;
+		foreach ( $mostrate as $k => $p ) :
 			$l = $letture[ $k ] ?? null;
 			?>
 			<div class="lett" role="tabpanel" id="lettura-<?php echo esc_attr( $k ); ?>" aria-labelledby="tab-<?php echo esc_attr( $k ); ?>"<?php echo $k === $attiva ? '' : ' hidden'; ?>>
