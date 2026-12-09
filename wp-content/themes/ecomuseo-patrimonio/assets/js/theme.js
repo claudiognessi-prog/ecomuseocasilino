@@ -94,7 +94,9 @@
 		}, true );
 	}
 
-	// Mappe.
+	// Mappe. Leaflet viene caricato dopo questo script, solo nelle pagine con una mappa:
+	// le mappe si disegnano quando la pagina è pronta.
+	function initMaps() {
 	if ( ! window.L ) {
 		return;
 	}
@@ -168,4 +170,10 @@
 			setPin( open ? open.dataset.i : 0 );
 		}
 	} );
+	}
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', initMaps );
+	} else {
+		initMaps();
+	}
 }() );
