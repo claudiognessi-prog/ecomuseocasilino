@@ -149,3 +149,30 @@ function ecomuseo_req_percorso() {
 	$p = isset( $_GET['percorso'] ) ? absint( $_GET['percorso'] ) : 0;
 	return ( $p && 'eco_percorso' === get_post_type( $p ) && 'publish' === get_post_status( $p ) ) ? $p : 0;
 }
+
+/**
+ * Il numero di elementi scelto in un blocco "Query" (es. 3 news in home) vale sempre,
+ * anche se un altro plugin o un vecchio tema cambia posts_per_page per tutte le query
+ * degli articoli: il blocco segna il suo limite e i risultati vengono tagliati lì.
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	static function ( $query ) {
+		if ( ! empty( $query['posts_per_page'] ) && (int) $query['posts_per_page'] > 0 ) {
+			$query['eco_limite'] = (int) $query['posts_per_page'];
+		}
+		return $query;
+	}
+);
+add_filter(
+	'the_posts',
+	static function ( $posts, $query ) {
+		$limite = (int) $query->get( 'eco_limite' );
+		if ( $limite > 0 && is_array( $posts ) && count( $posts ) > $limite ) {
+			$posts = array_slice( $posts, 0, $limite );
+		}
+		return $posts;
+	},
+	PHP_INT_MAX,
+	2
+);
