@@ -1,0 +1,5 @@
+.DS_Store
+*.zip
+node_modules/
+vendor/
+!wp-content/themes/ecomuseo-patrimonio/assets/vendor/

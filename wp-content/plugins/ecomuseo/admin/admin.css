@@ -1,0 +1,25 @@
+/* Ecomuseo – stile dei riquadri di amministrazione. */
+.eco-form th { width: 200px; }
+.eco-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #1d2327; margin: 12px 0 0; }
+.eco-tab { border: 0; background: #f0f0f1; padding: 8px 14px; cursor: pointer; font-weight: 600; border-radius: 3px 3px 0 0; }
+.eco-tab.is-active { background: #1d2327; color: #fff; }
+.eco-badge { color: #a1a00b; }
+.eco-panel { display: none; padding-top: 8px; }
+.eco-panel.is-active { display: block; }
+.eco-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 1100px) { .eco-cols { grid-template-columns: 1fr; } }
+.eco-picker-list { margin: 0 0 6px; }
+.eco-picker-list li { display: flex; gap: 8px; align-items: center; padding: 6px 8px; background: #f6f7f7; border: 1px solid #dcdcde; margin: 0 0 4px; cursor: move; }
+.eco-picker-list li .eco-remove { margin-left: auto; color: #b32d2e; }
+.eco-picker-select { max-width: 60%; }
+.eco-gallery-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.eco-gallery-list li { position: relative; width: 90px; height: 90px; cursor: move; }
+.eco-gallery-list img { width: 90px; height: 90px; object-fit: cover; display: block; }
+.eco-gallery-list .eco-remove { position: absolute; top: 2px; right: 2px; background: #1d2327; color: #fff; border: 0; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; line-height: 1; }
+.eco-repeater td { vertical-align: middle; }
+.eco-repeater select { max-width: 100%; }
+.eco-handle { cursor: move; color: #8c8f94; }
+.eco-row-remove { color: #b32d2e; }
+.eco-ok { color: #007017; font-weight: 600; }
+.eco-warn { color: #8a6d00; font-weight: 600; }
+.eco-iccd-par { padding: 18px 0 4px !important; font-size: 14px; border-bottom: 1px solid #dcdcde; }

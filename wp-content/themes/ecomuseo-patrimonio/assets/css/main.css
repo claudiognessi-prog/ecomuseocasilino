@@ -1,0 +1,117 @@
+/* Ecomuseo Patrimonio
+   COLORI bianco, nero #202020, oliva #a1a00b a campiture piene (brand kit)
+   CARATTERI Barlow Condensed al posto di Gotham Condensed (titoli), Montserrat al posto di Gotham,
+   Titillium Web per il testo. Tutti ospitati in locale (assets/fonts, dichiarati in theme.json).
+   Colori, caratteri e larghezze di base sono in theme.json (modificabili in Aspetto › Editor › Stili);
+   qui c'è lo stile della testata, del piè di pagina e degli indici in PHP. */
+
+
+:root{--bg:#ffffff;--ink:#202020;--mute:#5a5a52;--ol:#a1a00b;--oli:#5f5e00;--soft:#f5f5e8;--soft2:#ebeacf;--line:#dddcc6;--card:#ffffff;--dark:#202020}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;overflow-x:clip}
+img{max-width:100%;height:auto}
+a{color:var(--oli)}
+h1,h2,h3{text-wrap:balance}
+.eco-main h1,.eco-main h2,.eco-main h3{margin-top:0}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.screen-reader-text{border:0;clip:rect(1px,1px,1px,1px);clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;word-wrap:normal!important}
+.screen-reader-text:focus{background:var(--bg);clip:auto!important;clip-path:none;display:block;height:auto;left:8px;top:8px;padding:12px 16px;width:auto;z-index:100000}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.kick{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:var(--oli);margin:0 0 6px}
+
+/* testata (parte a blocchi "Testata") */
+.site-header{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--line)}
+.admin-bar .site-header{top:32px}
+@media(max-width:782px){.admin-bar .site-header{top:0}}
+.site-header .hd{gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.site-header .wp-block-site-logo{flex:none}
+.site-header .wp-block-site-logo img{max-width:min(60vw,420px);height:auto}
+.site-header .main .wp-block-navigation-item__content{display:block;white-space:nowrap;color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:4px}
+.site-header .main .wp-block-navigation-item__content:hover{background:var(--soft)}
+.site-header .main .current-menu-item>.wp-block-navigation-item__content,.site-header .main [aria-current]{background:var(--ol);color:#202020}
+.site-header .main .wp-block-navigation__container{gap:2px}
+.site-header .wp-block-navigation__responsive-container.is-menu-open{padding:24px max(5vw,16px)}
+.site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content{font-size:18px}
+
+/* home (modello "Home dell'Ecomuseo") */
+.hero h1{font-size:clamp(42px,5.6vw,70px)}
+.hero .kick{color:#202020}
+.hero .wp-block-button__link{border:2px solid #202020}
+.hero .is-style-outline .wp-block-button__link{background:transparent;color:#202020}
+.hero .txt{padding-bottom:clamp(24px,3vw,44px)}
+.hero .hmap{background:#fbfbf3;border-radius:6px 6px 0 0;padding:6px}
+.hero .hmap .eco-legend{padding:6px 4px 0}
+@media(max-width:781px){.hero .txt{padding-bottom:0}.hero .hmap .eco-map{height:320px!important}}
+.news-item{border-top:3px solid var(--ink);padding-top:12px}
+.news-item h3,.news-item .wp-block-post-title{font-size:23px;margin:4px 0 6px}
+.news-item .wp-block-post-title a{color:var(--ink);text-decoration:none}
+.news-item .kick{margin:0}
+
+/* intestazione di pagina */
+.pagehd{background:var(--soft);border-bottom:1px solid var(--line)}
+.pagehd .wp-block-post-excerpt{max-width:40em;margin-top:12px}
+.pagehd .wp-block-post-excerpt__excerpt{margin:0}
+.pagehd .wp-block-columns{margin-top:6px}
+.eco-corpo>*+*{margin-block-start:var(--wp--preset--spacing--60)}
+.pagehd p{max-width:44em;font-size:18px;margin-top:12px}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:10px}
+.crumb a{color:var(--mute)}
+
+/* filtri */
+.filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;margin-bottom:22px}
+.pfil{display:flex;flex-wrap:wrap;gap:6px}
+.pfil a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;text-decoration:none}
+.pfil a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sel{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:22px}
+.sel label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+select,input[type=search],input[type=text],input[type=email],textarea{font:16px "Titillium Web",sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;background:var(--card);color:var(--ink);font-size:15px;text-decoration:none}
+.seg a[aria-current]{background:var(--ol);color:#202020;font-weight:600}
+.door-note{background:var(--soft);padding:12px 16px;border-radius:4px;font-size:15px;margin-bottom:20px}
+.empty-l{background:var(--soft);padding:22px;border-radius:5px;max-width:40em}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr)}}
+
+/* quartieri */
+.qgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:30px;align-items:start}
+@media(max-width:900px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:7px;margin:10px 0 20px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:14px;background:var(--soft2);border-radius:2px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ol)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums}
+.qlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.qlist a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.qlist a:hover{color:var(--oli)}
+.qpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.qpick a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;text-decoration:none}
+.qpick a[aria-current]{background:var(--ol);color:#202020;border-color:var(--ol);font-weight:600}
+
+/* contenuto WordPress (pagine, news, letture) */
+.entry{max-width:46em}
+.entry h2{margin:1.2em 0 .4em}
+.entry h3{margin:1em 0 .3em}
+.entry img{border-radius:3px}
+.alignleft{float:left;margin:0 1.2em 1em 0}
+.alignright{float:right;margin:0 0 1em 1.2em}
+.aligncenter{display:block;margin:0 auto 1em}
+.wp-caption-text,figcaption{font-size:13px;color:var(--mute)}
+.pagination{margin-top:32px}
+.pagination .nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.pagination .page-numbers{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink)}
+.pagination .current{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* piè di pagina (parte a blocchi "Piè di pagina") */
+.site-footer{margin-top:0;padding-top:clamp(28px,4vw,60px);padding-bottom:28px;color:#e6e5d6}
+.site-footer a{color:#e6e5d6;text-decoration:none}
+.site-footer a:hover{color:var(--ol)}
+.site-footer h4{font:700 14px Montserrat,sans-serif;color:var(--ol);margin:0 0 10px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.site-footer .wp-block-site-logo img{filter:invert(1)}
+.site-footer .lic{border-top:1px solid #3a3a30;margin-top:28px;padding-top:14px;color:#b9b8a6}
+.site-footer .lic p{font-size:13px;margin:0}
+@media(prefers-reduced-motion:reduce){.acc .ar{transition:none}}

@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/fonte-beni",
+	"title": "Schede che citano la fonte",
+	"category": "ecomuseo",
+	"icon": "index-card",
+	"description": "I beni che citano questa fonte.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"titolo": {
+			"type": "string",
+			"default": "Citata nelle schede"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/bene-vincoli",
+	"title": "Vincoli del bene",
+	"category": "ecomuseo",
+	"icon": "shield",
+	"description": "Le tutele che gravano sul bene, con l'avviso divulgativo. Non compare se non ci sono vincoli.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"titolo": {
+			"type": "string",
+			"default": "Vincoli"
+		},
+		"sottotitolo": {
+			"type": "string",
+			"default": "Le tutele che gravano sul bene, spiegate in linguaggio piano."
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}
