@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/chip-paesaggi",
+	"title": "Paesaggi (chip)",
+	"category": "ecomuseo",
+	"icon": "tag",
+	"description": "I paesaggi del bene o del percorso, con l'icona.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"link": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

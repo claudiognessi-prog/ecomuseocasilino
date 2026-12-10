@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/percorso-tappe",
+	"title": "Tappe del percorso",
+	"category": "ecomuseo",
+	"icon": "location",
+	"description": "Mappa con le tappe numerate e fisarmonica delle tappe.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"titolo": {
+			"type": "string",
+			"default": ""
+		},
+		"mostraMappa": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

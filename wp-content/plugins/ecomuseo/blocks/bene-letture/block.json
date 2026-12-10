@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/bene-letture",
+	"title": "Letture del bene",
+	"category": "ecomuseo",
+	"icon": "book",
+	"description": "Le letture del bene, una scheda per paesaggio. Mostra solo le letture scritte.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"titolo": {
+			"type": "string",
+			"default": "Letture"
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

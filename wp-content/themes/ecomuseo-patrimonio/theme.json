@@ -1,0 +1,106 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": { "contentSize": "780px", "wideSize": "1240px" },
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "bianco", "name": "Bianco", "color": "#ffffff" },
+				{ "slug": "nero", "name": "Nero", "color": "#202020" },
+				{ "slug": "oliva", "name": "Oliva", "color": "#a1a00b" },
+				{ "slug": "oliva-scuro", "name": "Oliva scuro (testi e link)", "color": "#5f5e00" },
+				{ "slug": "chiaro", "name": "Fondo chiaro", "color": "#f5f5e8" },
+				{ "slug": "chiaro-2", "name": "Fondo chiaro 2", "color": "#ebeacf" },
+				{ "slug": "linea", "name": "Linee", "color": "#dddcc6" },
+				{ "slug": "grigio", "name": "Grigio testo secondario", "color": "#5a5a52" }
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontSizes": [
+				{ "slug": "small", "name": "Piccolo", "size": "14px" },
+				{ "slug": "medium", "name": "Normale", "size": "17px" },
+				{ "slug": "large", "name": "Grande", "size": "20px" },
+				{ "slug": "x-large", "name": "Titolo", "size": "clamp(30px, 3.4vw, 42px)" },
+				{ "slug": "xx-large", "name": "Titolo grande", "size": "clamp(40px, 5.4vw, 64px)" }
+			],
+			"fontFamilies": [
+				{
+					"slug": "titoli", "name": "Barlow Condensed (titoli)",
+					"fontFamily": "\"Barlow Condensed\", \"Arial Narrow\", sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-500-normal.woff2" ] },
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Barlow Condensed", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/barlow-condensed-latin-700-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "etichette", "name": "Montserrat (menu ed etichette)",
+					"fontFamily": "Montserrat, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Montserrat", "fontWeight": "500", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-latin-500-normal.woff2" ] },
+						{ "fontFamily": "Montserrat", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/montserrat-latin-700-normal.woff2" ] }
+					]
+				},
+				{
+					"slug": "testo", "name": "Titillium Web (testo)",
+					"fontFamily": "\"Titillium Web\", system-ui, sans-serif",
+					"fontFace": [
+						{ "fontFamily": "Titillium Web", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/titillium-web-latin-400-normal.woff2" ] },
+						{ "fontFamily": "Titillium Web", "fontWeight": "600", "fontStyle": "normal", "fontDisplay": "swap", "src": [ "file:./assets/fonts/titillium-web-latin-600-normal.woff2" ] },
+						{ "fontFamily": "Titillium Web", "fontWeight": "300", "fontStyle": "italic", "fontDisplay": "swap", "src": [ "file:./assets/fonts/titillium-web-latin-300-italic.woff2" ] }
+					]
+				}
+			]
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "%", "vw" ],
+			"spacingSizes": [
+				{ "slug": "20", "name": "XS", "size": "8px" },
+				{ "slug": "30", "name": "S", "size": "16px" },
+				{ "slug": "40", "name": "M", "size": "24px" },
+				{ "slug": "50", "name": "L", "size": "clamp(28px, 4vw, 44px)" },
+				{ "slug": "60", "name": "XL", "size": "clamp(28px, 4vw, 60px)" }
+			]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|bianco", "text": "var:preset|color|nero" },
+		"typography": { "fontFamily": "var:preset|font-family|testo", "fontSize": "17px", "lineHeight": "1.6" },
+		"spacing": {
+			"blockGap": "24px",
+			"padding": { "left": "max(5vw, 16px)", "right": "max(5vw, 16px)", "top": "0", "bottom": "0" }
+		},
+		"elements": {
+			"link": { "color": { "text": "var:preset|color|oliva-scuro" } },
+			"heading": {
+				"typography": { "fontFamily": "var:preset|font-family|titoli", "fontWeight": "700", "lineHeight": "1.05", "letterSpacing": "-0.01em" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "25px", "fontWeight": "600" } },
+			"button": {
+				"color": { "background": "var:preset|color|nero", "text": "var:preset|color|bianco" },
+				"border": { "radius": "4px" },
+				"typography": { "fontFamily": "var:preset|font-family|testo", "fontWeight": "600", "fontSize": "16px" },
+				"spacing": { "padding": { "top": "10px", "bottom": "10px", "left": "18px", "right": "18px" } }
+			}
+		},
+		"blocks": {
+			"core/navigation": { "typography": { "fontFamily": "var:preset|font-family|etichette", "fontWeight": "500", "fontSize": "14px" } },
+			"core/post-title": { "typography": { "fontSize": "var:preset|font-size|xx-large" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Testata", "area": "header" },
+		{ "name": "footer", "title": "Piè di pagina", "area": "footer" }
+	],
+	"customTemplates": [
+		{ "name": "page-larga", "title": "Pagina a tutta larghezza (senza titolo)", "postTypes": [ "page", "post" ] }
+	]
+}

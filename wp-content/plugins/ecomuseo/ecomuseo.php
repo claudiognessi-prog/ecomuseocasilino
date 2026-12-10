@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ecomuseo – Patrimonio
  * Description:       Modello dati del patrimonio dell'Ecomuseo Casilino: beni con nucleo comune e letture per paesaggio, percorsi, quartieri, fonti, vincoli e dati ICCD.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Associazione Ecomuseo Casilino ad Duas Lauros
@@ -14,12 +14,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ECOMUSEO_VERSION', '0.2.0' );
+define( 'ECOMUSEO_VERSION', '0.3.0' );
 define( 'ECOMUSEO_FILE', __FILE__ );
 define( 'ECOMUSEO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ECOMUSEO_URL', plugin_dir_url( __FILE__ ) );
 
 require_once ECOMUSEO_DIR . 'includes/paesaggi.php';
+require_once ECOMUSEO_DIR . 'includes/icone.php';
 require_once ECOMUSEO_DIR . 'includes/post-types.php';
 require_once ECOMUSEO_DIR . 'includes/meta.php';
 require_once ECOMUSEO_DIR . 'includes/relations.php';
@@ -27,6 +28,8 @@ require_once ECOMUSEO_DIR . 'includes/iccd.php';
 require_once ECOMUSEO_DIR . 'includes/api.php';
 require_once ECOMUSEO_DIR . 'includes/rest.php';
 require_once ECOMUSEO_DIR . 'includes/routes.php';
+require_once ECOMUSEO_DIR . 'includes/render.php';
+require_once ECOMUSEO_DIR . 'includes/blocks.php';
 
 if ( is_admin() ) {
 	require_once ECOMUSEO_DIR . 'admin/admin.php';

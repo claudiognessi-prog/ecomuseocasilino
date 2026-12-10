@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/bene-tipologia",
+	"title": "Tipologia del bene",
+	"category": "ecomuseo",
+	"icon": "category",
+	"description": "Bene materiale o immateriale e sottotipo, come occhiello sopra il titolo.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"oggetto": {
+			"type": "integer",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

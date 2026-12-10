@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/briciole",
+	"title": "Briciole di pane",
+	"category": "ecomuseo",
+	"icon": "arrow-right-alt2",
+	"description": "Percorso di navigazione per schede di beni, percorsi, fonti e vincoli.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

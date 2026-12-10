@@ -43,20 +43,27 @@ Tutti i campi sono anche nella REST API di WordPress (`/wp-json/wp/v2/eco_bene`,
 
 ## Il tema
 
-Ripete la demo navigabile: home con mappa e tre porte (cosa, dove, come), archivio del patrimonio
-con filtri per paesaggio, quartiere, tipo e ricerca e vista elenco o mappa, scheda del bene con le
-letture a schede, percorso con mappa numerata e tappe a fisarmonica, quartieri, fonti e vincoli.
-I filtri e le letture funzionano anche senza JavaScript.
+Tema a blocchi "ibrido" (dalla versione 0.3.0).
 
-- **Colori**: bianco, #202020, oliva #a1a00b. Il tema segue anche la modalità scura del dispositivo.
-- **Caratteri**: Barlow Condensed (al posto di Gotham Condensed), Montserrat (al posto di Gotham),
-  Titillium Web. Sono ospitati nel tema, senza chiamate a Google Fonts. Se l'associazione ha la
-  licenza web di Gotham, basta sostituire i file in `assets/fonts/` e le righe `@font-face` in
-  `assets/css/main.css`.
-- **Mappe**: Leaflet 1.9.4 (incluso nel tema) con le tessere di OpenStreetMap. Per un sito con
-  molto traffico conviene un fornitore di tessere dedicato: l'indirizzo si cambia con il filtro
-  `eco_theme_tiles`.
-- **Testi della home**: Aspetto › Personalizza › Home dell'Ecomuseo.
+- **Modificabile in Aspetto › Editor**: testata, piè di pagina e i template delle schede
+  (Bene, Percorso, Fonte, Vincolo), più pagina, articolo, news, ricerca e 404. I template sono
+  composti con i blocchi del plugin (categoria "Ecomuseo"): si spostano, si tolgono, si aggiungono.
+- **Restano in PHP** (per ora non modificabili dall'editor): gli indici del patrimonio con i filtri
+  (`archive-eco_bene.php`, `archive-eco_percorso.php`, `archive-eco_fonte.php`), l'indice e le pagine
+  dei quartieri. Usano la stessa testata e lo stesso piè di pagina a blocchi.
+- **Home**: è una pagina normale. All'attivazione il tema crea una bozza "Home" già composta con il
+  modello "Home dell'Ecomuseo"; per usarla: Impostazioni › Lettura › "Una pagina statica".
+  Il modello si trova anche fra i modelli quando si crea una pagina nuova.
+- **Link della testata e del piè di pagina**: sono scritti nei modelli PHP con `home_url()`, quindi
+  funzionano anche in una sottocartella (lo staging è in `/staging/`).
+- **Attenzione**: le modifiche fatte nell'Editor sono salvate nel database, non nei file del tema.
+  Un nuovo zip del tema non le sovrascrive, ma per portarle in produzione vanno rifatte o esportate
+  (Editor › Strumenti › Esporta).
+- **Colori e caratteri**: in `theme.json` (Editor › Stili). Bianco, #202020, oliva #a1a00b; Barlow
+  Condensed, Montserrat, Titillium Web ospitati nel tema, senza Google Fonts.
+- **Mappe**: Leaflet 1.9.4 (nel plugin) con le tessere di OpenStreetMap; filtro `ecomuseo_tiles`.
+  Ogni pin ha colore e icona del paesaggio della lettura prevalente (campo "Lettura prevalente"
+  nel Nucleo comune; se vuoto, la prima lettura).
 
 ## Installazione sullo staging
 

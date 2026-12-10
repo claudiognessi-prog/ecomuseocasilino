@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/mappa",
+	"title": "Mappa del patrimonio",
+	"category": "ecomuseo",
+	"icon": "location-alt",
+	"description": "Mappa dei beni, con i pin del paesaggio prevalente. In una scheda mostra il bene, altrove tutti i beni o una selezione.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"contenuto": {
+			"type": "string",
+			"default": "auto"
+		},
+		"paesaggio": {
+			"type": "string",
+			"default": ""
+		},
+		"quartiere": {
+			"type": "string",
+			"default": ""
+		},
+		"altezza": {
+			"type": "integer",
+			"default": 480
+		},
+		"etichette": {
+			"type": "boolean",
+			"default": false
+		},
+		"legenda": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

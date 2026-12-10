@@ -1,0 +1,161 @@
+/* Ecomuseo – Patrimonio: stile dei blocchi e delle schede.
+   I colori arrivano dalle variabili del tema (--ink, --ol, …); qui ci sono i valori di riserva,
+   con specificità zero, così vince sempre il tema. */
+:where(:root){--bg:#fff;--ink:#202020;--mute:#5a5a52;--ol:#a1a00b;--oli:#5f5e00;--soft:#f5f5e8;--soft2:#ebeacf;--line:#dddcc6;--card:#fff}
+.eco-block{box-sizing:border-box}
+.eco-block *,.eco-block *::before,.eco-block *::after{box-sizing:border-box;min-width:0}
+.eco-block h2,.eco-block h3{margin:0}
+.eco-sec-title{margin:0 0 14px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.kick{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:var(--oli);margin:0 0 6px}
+.empty-l{background:var(--soft);padding:22px;border-radius:5px;max-width:40em}
+.eco-block-empty{border:1px dashed var(--line);color:var(--mute);font-size:14px;padding:12px 14px;border-radius:4px}
+.eco-ico{display:inline-block;vertical-align:-2px;flex:none}
+.chip .eco-ico,.lt .eco-ico{margin-right:5px}
+.ft-ico{margin-right:6px}
+.eco-link{margin-top:14px}
+
+/* bottoni e chip */
+/* bottoni e chip */
+a.btn,.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font:600 16px "Titillium Web",sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ol{background:var(--ol);border-color:var(--ol);color:#202020}
+.btn:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
+a.chip,.chip{display:inline-flex;align-items:center;min-height:30px;padding:2px 11px;border-radius:99px;font-size:14px;background:var(--soft2);color:var(--ink);text-decoration:none;white-space:nowrap}
+a.chip:hover{background:var(--ol);color:#202020}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ph{position:relative;background:var(--soft2) repeating-linear-gradient(135deg,transparent 0 9px,color-mix(in srgb,var(--ol) 22%,transparent) 9px 10px);display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;color:var(--mute);border-radius:3px}
+.upd{display:inline-block;background:var(--soft2);border:1px dashed var(--oli);color:var(--oli);font-weight:600;font-size:14px;padding:3px 10px;border-radius:3px;margin-bottom:8px}
+
+
+/* schede in elenco */
+/* schede in elenco */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+a.card,.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--ol)}
+.card .ph,.card .thumb{aspect-ratio:16/10;border-radius:0;width:100%;object-fit:cover;display:block}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:24px}
+.card .lt{font-size:13px;font-weight:600;color:var(--oli)}
+.card p{font-size:15.5px;margin:0}
+.card .ft{margin-top:auto;padding-top:6px;font-size:14px;color:var(--mute)}
+
+
+/* porte e intestazioni di sezione */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+a.door,.door{padding:26px max(2.5vw,16px);text-decoration:none;color:var(--ink);border-right:1px solid var(--line);display:block}
+.door:last-child{border-right:0}
+.door:hover{background:var(--soft)}
+.door .q{font-family:"Barlow Condensed",sans-serif;font-size:44px;font-weight:700;color:var(--oli);line-height:1}
+.door h3{margin:6px 0 4px}
+@media(max-width:700px){.doors{grid-template-columns:minmax(0,1fr)}.door{border-right:0;border-bottom:1px solid var(--line)}}
+.sechd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+
+/* sei paesaggi */
+.eco-paesaggi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.eco-paesaggi a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--card)}
+.eco-paesaggi a:hover{border-color:var(--pc)}
+.eco-paesaggio-ico{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pc) 35%,transparent)}
+.eco-paesaggi b{font:600 21px/1.1 "Barlow Condensed",sans-serif}
+
+/* mappe (Leaflet) */
+/* mappe (Leaflet) */
+.eco-map{height:480px;border-radius:4px;z-index:0;background:var(--soft2)}
+.mapbox{background:var(--soft);border-radius:6px;padding:6px}
+.eco-pin{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#202020;border:2.5px solid #fff;color:#fff;font:700 13px Montserrat,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.eco-pin.n{width:32px;height:32px}
+.eco-pin.on,.leaflet-marker-icon:hover .eco-pin{background:var(--ol);border-color:#202020;color:#202020}
+.leaflet-popup-content{font:15px/1.4 "Titillium Web",sans-serif}
+.leaflet-popup-content b{font:600 19px "Barlow Condensed",sans-serif;display:block}
+.map-note{font-size:13px;color:var(--mute);padding:6px 4px 2px}
+
+.eco-pin{background:var(--pc,#202020)}
+.eco-pin.on,.leaflet-marker-icon:hover .eco-pin{background:var(--ol);border-color:#202020;color:#202020}
+.eco-drop{position:relative;width:30px;height:38px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.eco-drop::before{content:"";position:absolute;left:1px;top:1px;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pc,#202020);border:2px solid #fff;box-sizing:border-box}
+.eco-drop svg{position:absolute;left:8px;top:7px;width:14px;height:14px}
+.eco-drop.on::before,.leaflet-marker-icon:hover .eco-drop::before{border-color:#202020;border-width:3px}
+.eco-legend{list-style:none;margin:6px 0 0;padding:0 4px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}
+.eco-legend li{display:flex;align-items:center;gap:6px}
+.eco-legend-pin{display:grid;place-items:center;width:20px;height:20px;border-radius:50%}
+
+/* scheda del bene */
+/* scheda del bene */
+.sch-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+@media(max-width:860px){.sch-top{grid-template-columns:minmax(0,1fr)}}
+.sch-top .eco-map{height:320px}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:15.5px;margin:18px 0 0}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.via{background:var(--ol);color:#202020;padding:12px max(5vw,16px);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:15px}
+.via a{color:#202020;font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);margin-top:8px;scrollbar-width:thin}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;color:var(--ink);font:600 21px "Barlow Condensed",sans-serif;text-decoration:none;border-radius:4px 4px 0 0}
+.tabs a[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs a.empty{color:var(--mute);font-weight:500}
+.tabs .star{color:var(--ol);margin-left:4px}
+.lett{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;padding-top:26px}
+.lett[hidden]{display:none}
+.lett h3{margin:18px 0 6px;font-size:26px}
+.lett .abs{font-size:20px;font-style:italic;font-weight:300;margin:0 0 14px}
+.aside h4{font:700 14px Montserrat,sans-serif;margin:0 0 8px}
+.aside .box{border-top:1px solid var(--line);padding:14px 0}
+.aside .box:first-child{border-top:0;padding-top:0}
+.src{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.src li span{display:block;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.lett{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.gal figure{margin:0}
+.gal img{aspect-ratio:4/3;object-fit:cover;width:100%;display:block;border-radius:3px}
+.gal figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.vinc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.vinc article{border:1px solid var(--line);border-radius:5px;padding:18px;background:var(--card)}
+.vinc .tp{display:inline-block;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:2px 10px;border-radius:3px}
+.vinc dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;font-size:14.5px;margin:12px 0 0}
+.vinc dt{color:var(--mute)}
+.vinc dd{margin:0}
+.disc{font-size:14px;color:var(--mute);margin-top:14px;max-width:60em}
+.rel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.rel a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:5px;text-decoration:none;color:var(--ink);background:var(--card)}
+.rel a:hover{border-color:var(--ol)}
+.rel span{display:block;font-size:14px;color:var(--oli);font-weight:600}
+.rel b{font:600 22px "Barlow Condensed",sans-serif}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 13px Montserrat,sans-serif;color:var(--mute)}
+details.iccd{border:1px solid var(--line);border-radius:5px;padding:0 16px;background:var(--card)}
+details.iccd summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font:600 22px "Barlow Condensed",sans-serif}
+
+.tabs a{gap:6px}
+.vinc h3{margin:10px 0 6px}
+.vinc h3 a{color:inherit;text-decoration:none}
+.vinc .small{margin:10px 0 0}
+.via-nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.eco-barra-percorso.alignfull .via,.via{margin:0}
+
+/* percorso */
+/* percorso */
+.perc{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:start}
+.perc .mapbox{position:sticky;top:100px}
+.perc .eco-map{height:min(70vh,620px)}
+@media(max-width:900px){.perc{grid-template-columns:minmax(0,1fr)}.perc .mapbox{position:static}.perc .eco-map{height:360px}}
+.acc{border-top:2px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:grid;grid-template-columns:40px minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:64px;cursor:pointer;padding:8px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc .n{width:36px;height:36px;border-radius:50%;background:#202020;color:#fff;display:grid;place-items:center;font:700 15px Montserrat,sans-serif}
+.acc details[open] .n{background:var(--ol);color:#202020}
+.acc .tt b{display:block;font:600 23px "Barlow Condensed",sans-serif;line-height:1.1}
+.acc .tt span{font-size:14px;color:var(--mute)}
+.acc .ar{transition:transform .2s}
+.acc details[open] .ar{transform:rotate(180deg)}
+.acc .in{padding:0 0 18px 52px}
+.att{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.att li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.att .ph,.att img,.att video{aspect-ratio:16/10;width:120px;object-fit:cover;border-radius:3px}
+
+.acc .n{background:var(--pc,#202020)}
+.perc-solo{grid-template-columns:minmax(0,1fr)}
+.eco-map-ph{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f5f5e8 0 12px,#ebeacf 12px 24px);color:#202020;font:600 16px Montserrat,sans-serif;border-radius:4px}

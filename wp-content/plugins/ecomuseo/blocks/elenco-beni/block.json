@@ -1,0 +1,62 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ecomuseo/elenco-beni",
+	"title": "Elenco di beni",
+	"category": "ecomuseo",
+	"icon": "grid-view",
+	"description": "Schede di beni, filtrabili per paesaggio e quartiere.",
+	"usesContext": [
+		"postId",
+		"postType"
+	],
+	"attributes": {
+		"titolo": {
+			"type": "string",
+			"default": "Dal patrimonio"
+		},
+		"paesaggio": {
+			"type": "string",
+			"default": ""
+		},
+		"quartiere": {
+			"type": "string",
+			"default": ""
+		},
+		"numero": {
+			"type": "integer",
+			"default": 4
+		},
+		"ordine": {
+			"type": "string",
+			"default": "recenti"
+		},
+		"linkTutti": {
+			"type": "boolean",
+			"default": true
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"align": [
+			"wide",
+			"full"
+		],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		}
+	},
+	"textdomain": "ecomuseo",
+	"editorScript": "ecomuseo-blocks-editor",
+	"style": "ecomuseo",
+	"render": "file:./render.php"
+}

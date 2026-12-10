@@ -152,7 +152,8 @@ function ecomuseo_geojson( $ids = array() ) {
 	);
 	if ( $ids ) {
 		$args['post__in'] = array_map( 'absint', $ids );
-		$args['orderby']  = 'post__in';
+		// L'ordine conta solo per elenchi brevi (tappe); per le mappe grandi si evita FIELD().
+		$args['orderby'] = count( $ids ) <= 50 ? 'post__in' : 'ID';
 	}
 	$features = array();
 	foreach ( get_posts( $args ) as $b ) {
@@ -181,6 +182,7 @@ function ecomuseo_geojson( $ids = array() ) {
 				'url'       => get_permalink( $b ),
 				'tipologia' => ecomuseo_tipologia_label( $b->ID ),
 				'paesaggi'  => array_keys( ecomuseo_get_letture( $b->ID ) ),
+				'paesaggio' => ecomuseo_paesaggio_prevalente( $b->ID ),
 				'forma'     => $geometry,
 			),
 		);
