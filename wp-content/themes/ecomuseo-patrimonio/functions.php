@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ECO_THEME_VERSION', '0.3.0' );
+define( 'ECO_THEME_VERSION', '0.3.1' );
 
 add_action(
 	'after_setup_theme',
@@ -106,35 +106,36 @@ add_filter(
 );
 
 /**
- * All'attivazione prepara una bozza di pagina "Home" già composta con il modello
- * della home. Non tocca le impostazioni: per usarla si sceglie in Impostazioni › Lettura.
+ * Prepara (una volta sola) una pagina "Home" in bozza già composta con il modello
+ * della home: una pagina normale, modificabile blocco per blocco. Non tocca le
+ * impostazioni: per usarla si sceglie in Impostazioni › Lettura.
+ * Gira nella bacheca, così funziona anche quando il tema viene aggiornato da zip
+ * (in quel caso WordPress non segnala un cambio di tema).
  */
-add_action(
-	'after_switch_theme',
-	static function () {
-		if ( get_option( 'eco_home_bozza' ) || ! eco_has_plugin() ) {
-			return;
-		}
-		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'ecomuseo-patrimonio/home' );
-		if ( ! $pattern ) {
-			ob_start();
-			include get_template_directory() . '/patterns/home.php';
-			$contenuto = (string) ob_get_clean();
-		} else {
-			$contenuto = $pattern['content'];
-		}
-		$id = wp_insert_post(
-			array(
-				'post_type'     => 'page',
-				'post_status'   => 'draft',
-				'post_title'    => 'Home',
-				'post_name'     => 'home-ecomuseo',
-				'post_content'  => wp_slash( $contenuto ),
-				'page_template' => '',
-			)
-		);
-		if ( $id && ! is_wp_error( $id ) ) {
-			update_option( 'eco_home_bozza', $id, false );
-		}
+function eco_crea_bozza_home() {
+	$esistente = (int) get_option( 'eco_home_bozza' );
+	if ( ( $esistente && get_post( $esistente ) ) || ! eco_has_plugin() || ! current_user_can( 'edit_pages' ) ) {
+		return;
 	}
-);
+	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'ecomuseo-patrimonio/home' );
+	if ( $pattern ) {
+		$contenuto = $pattern['content'];
+	} else {
+		ob_start();
+		include get_template_directory() . '/patterns/home.php';
+		$contenuto = (string) ob_get_clean();
+	}
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'draft',
+			'post_title'   => 'Home',
+			'post_name'    => 'home-ecomuseo',
+			'post_content' => wp_slash( $contenuto ),
+		)
+	);
+	if ( $id && ! is_wp_error( $id ) ) {
+		update_option( 'eco_home_bozza', $id, false );
+	}
+}
+add_action( 'admin_init', 'eco_crea_bozza_home' );
